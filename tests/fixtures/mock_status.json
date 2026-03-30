@@ -1,0 +1,53 @@
+[
+  {
+    "status": "NOT_FOUND",
+    "substatus": null,
+    "substatusMessage": "Transaction not yet indexed"
+  },
+  {
+    "status": "PENDING",
+    "substatus": null,
+    "substatusMessage": "Waiting for bridge confirmation",
+    "sending": {
+      "chainId": 42161,
+      "txHash": "0xabc123",
+      "amount": "3000000000",
+      "token": {
+        "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "symbol": "USDC"
+      }
+    },
+    "receiving": {
+      "chainId": 8453,
+      "txHash": null,
+      "amount": null,
+      "token": {
+        "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+        "symbol": "mUSDC"
+      }
+    }
+  },
+  {
+    "status": "DONE",
+    "substatus": "COMPLETED",
+    "substatusMessage": "Transfer completed successfully",
+    "sending": {
+      "chainId": 42161,
+      "txHash": "0xabc123",
+      "amount": "3000000000",
+      "token": {
+        "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "symbol": "USDC"
+      }
+    },
+    "receiving": {
+      "chainId": 8453,
+      "txHash": "0xdef456",
+      "amount": "2995000000",
+      "token": {
+        "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+        "symbol": "mUSDC"
+      }
+    }
+  }
+]

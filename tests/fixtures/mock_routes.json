@@ -1,0 +1,168 @@
+{
+  "routes": [
+    {
+      "id": "route-1",
+      "fromChainId": 42161,
+      "toChainId": 8453,
+      "fromAmount": "3000000000",
+      "toAmount": "2995000000",
+      "toAmountMin": "2980000000",
+      "toAmountUSD": "2995.00",
+      "tags": ["RECOMMENDED", "CHEAPEST"],
+      "steps": [
+        {
+          "id": "step-1",
+          "type": "cross",
+          "tool": "stargate",
+          "toolDetails": {
+            "key": "stargate",
+            "name": "Stargate"
+          },
+          "action": {
+            "fromChainId": 42161,
+            "toChainId": 8453,
+            "fromToken": {
+              "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+              "symbol": "USDC"
+            },
+            "toToken": {
+              "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+              "symbol": "mUSDC"
+            },
+            "fromAmount": "3000000000"
+          },
+          "estimate": {
+            "fromAmount": "3000000000",
+            "toAmount": "2995000000",
+            "executionDuration": 120,
+            "gasCosts": [
+              {
+                "amountUSD": "1.50"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "fromChainId": 42161,
+      "toChainId": 8453,
+      "fromAmount": "3000000000",
+      "toAmount": "2993000000",
+      "toAmountMin": "2978000000",
+      "toAmountUSD": "2993.00",
+      "tags": ["FASTEST"],
+      "steps": [
+        {
+          "id": "step-2a",
+          "type": "cross",
+          "tool": "across",
+          "toolDetails": {
+            "key": "across",
+            "name": "Across"
+          },
+          "action": {
+            "fromChainId": 42161,
+            "toChainId": 8453,
+            "fromToken": {
+              "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+              "symbol": "USDC"
+            },
+            "toToken": {
+              "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "symbol": "USDC"
+            },
+            "fromAmount": "3000000000"
+          },
+          "estimate": {
+            "fromAmount": "3000000000",
+            "toAmount": "2997000000",
+            "executionDuration": 60,
+            "gasCosts": [
+              {
+                "amountUSD": "2.00"
+              }
+            ]
+          }
+        },
+        {
+          "id": "step-2b",
+          "type": "swap",
+          "tool": "morpho",
+          "toolDetails": {
+            "key": "morpho",
+            "name": "Morpho"
+          },
+          "action": {
+            "fromChainId": 8453,
+            "toChainId": 8453,
+            "fromToken": {
+              "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "symbol": "USDC"
+            },
+            "toToken": {
+              "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+              "symbol": "mUSDC"
+            },
+            "fromAmount": "2997000000"
+          },
+          "estimate": {
+            "fromAmount": "2997000000",
+            "toAmount": "2993000000",
+            "executionDuration": 30,
+            "gasCosts": [
+              {
+                "amountUSD": "0.50"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-3",
+      "fromChainId": 42161,
+      "toChainId": 8453,
+      "fromAmount": "3000000000",
+      "toAmount": "2990000000",
+      "toAmountMin": "2975000000",
+      "toAmountUSD": "2990.00",
+      "tags": [],
+      "steps": [
+        {
+          "id": "step-3",
+          "type": "cross",
+          "tool": "hop",
+          "toolDetails": {
+            "key": "hop",
+            "name": "Hop Protocol"
+          },
+          "action": {
+            "fromChainId": 42161,
+            "toChainId": 8453,
+            "fromToken": {
+              "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+              "symbol": "USDC"
+            },
+            "toToken": {
+              "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+              "symbol": "mUSDC"
+            },
+            "fromAmount": "3000000000"
+          },
+          "estimate": {
+            "fromAmount": "3000000000",
+            "toAmount": "2990000000",
+            "executionDuration": 300,
+            "gasCosts": [
+              {
+                "amountUSD": "3.00"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

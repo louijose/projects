@@ -1,0 +1,81 @@
+{
+  "id": "0x1234567890abcdef",
+  "type": "lifi",
+  "tool": "stargate",
+  "toolDetails": {
+    "key": "stargate",
+    "name": "Stargate",
+    "logoURI": "https://example.com/stargate.png"
+  },
+  "action": {
+    "fromChainId": 42161,
+    "toChainId": 8453,
+    "fromToken": {
+      "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "symbol": "USDC",
+      "decimals": 6,
+      "chainId": 42161,
+      "name": "USD Coin",
+      "priceUSD": "1.0"
+    },
+    "toToken": {
+      "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+      "symbol": "mUSDC",
+      "decimals": 6,
+      "chainId": 8453,
+      "name": "Morpho USDC",
+      "priceUSD": "1.0"
+    },
+    "fromAmount": "3000000000",
+    "slippage": 0.005,
+    "fromAddress": "0x1234567890abcdef1234567890abcdef12345678"
+  },
+  "estimate": {
+    "fromAmount": "3000000000",
+    "toAmount": "2995000000",
+    "toAmountMin": "2980000000",
+    "approvalAddress": "0xContractAddress",
+    "executionDuration": 120,
+    "gasCosts": [
+      {
+        "type": "SEND",
+        "price": "0.1",
+        "estimate": "200000",
+        "limit": "250000",
+        "amount": "20000000000000",
+        "amountUSD": "1.50",
+        "token": {
+          "address": "0x0000000000000000000000000000000000000000",
+          "symbol": "ETH",
+          "decimals": 18,
+          "chainId": 42161,
+          "priceUSD": "3000.0"
+        }
+      }
+    ],
+    "feeCosts": [
+      {
+        "name": "Bridge Fee",
+        "description": "Fee for using Stargate bridge",
+        "percentage": "0.0006",
+        "token": {
+          "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "symbol": "USDC",
+          "decimals": 6,
+          "chainId": 42161,
+          "priceUSD": "1.0"
+        },
+        "amount": "1800000",
+        "amountUSD": "1.80"
+      }
+    ]
+  },
+  "transactionRequest": {
+    "to": "0xContractAddress",
+    "data": "0xabcdef1234567890",
+    "value": "0x0",
+    "gasLimit": "250000",
+    "gasPrice": "100000000"
+  },
+  "integrator": "yield-farm-agent"
+}
